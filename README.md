@@ -59,7 +59,15 @@ The workflow `.github/workflows/weekly-members-export.yml` runs the Cloud Run jo
 | `GCP_REGION` | Region (e.g. `us-east1`) |
 | `GCP_RUN_JOB_NAME` | Cloud Run job name (e.g. `ncrc-members-export`) |
 
-Use `scripts/setup-github-oidc.sh` / `scripts/setup-github-secrets.sh` as needed. OIDC avoids storing GCP JSON keys in GitHub.
+Use `scripts/setup-github-oidc.sh` / `scripts/setup-github-secrets.sh` as needed. OIDC avoids storing GCP JSON keys in GitHub. The impersonated service account must be able to **read Cloud Run executions** (`roles/run.viewer`), not only invoke the job (`roles/run.invoker`), because `gcloud run jobs execute --wait` polls execution status.
+
+If this workflow already ran before `scripts/setup-service-account.sh` granted `run.viewer`, add the binding once:
+
+```bash
+gcloud projects add-iam-policy-binding "$GCP_PROJECT_ID" \
+  --member="serviceAccount:$MEMBER_MAP_SA_EMAIL" \
+  --role="roles/run.viewer"
+```
 
 ## If `js/config.local.js` ever held real tokens
 

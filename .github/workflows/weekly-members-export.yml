@@ -3,7 +3,8 @@
 #
 # Prerequisites in GCP:
 # - Cloud Run Job (Dockerfile.job): BQ_TABLE, MAPBOX_TILESET, MAPBOX_ACCESS_TOKEN (Secret Manager → env)
-# - Service account: bigquery.jobs.create + bigquery.dataViewer on the dataset
+# - WIF service account: roles/run.invoker + roles/run.viewer (viewer needed for --wait / run.executions.get),
+#   plus BigQuery + Secret Manager per scripts/setup-service-account.sh
 # - GitHub OIDC: Workload Identity Federation → repository secrets below
 
 name: Weekly members export

@@ -3,6 +3,7 @@
 # Create the member-map service account and grant roles for:
 #   - Cloud Run Job runtime (BigQuery export → Mapbox)
 #   - Invoking Cloud Run Jobs (GitHub Actions via WIF uses this SA)
+#   - Reading job execution status (gcloud run jobs execute --wait needs run.executions.get → run.viewer)
 #   - Reading secrets from Secret Manager (Mapbox token, etc.)
 #
 # Usage:
@@ -78,6 +79,7 @@ ROLES=(
   roles/secretmanager.secretAccessor
   roles/logging.logWriter
   roles/run.invoker
+  roles/run.viewer
 )
 
 if [[ "${WITH_CI_DEPLOY}" -eq 1 ]]; then
